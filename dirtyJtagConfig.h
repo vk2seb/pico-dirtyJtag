@@ -41,14 +41,16 @@
 #define BOARD_QMTECH_RP2040_DAUGHTERBOARD 3
 #define BOARD_WERKZEUG       4
 #define BOARD_RP2040_ZERO    5
+#define BOARD_APFAUDIO_SANDFLAT 6
 
 // Select the board type from the above
-#define BOARD_TYPE BOARD_PICO
+#define BOARD_TYPE BOARD_APFAUDIO_SANDFLAT
 //#define BOARD_TYPE BOARD_ADAFRUIT_ITSY
 //#define BOARD_TYPE BOARD_SPOKE_RP2040
 //#define BOARD_TYPE BOARD_WERKZEUG
 //#define BOARD_TYPE BOARD_QMTECH_RP2040_DAUGHTERBOARD
 //#define BOARD_TYPE BOARD_RP2040_ZERO
+//#define BOARD_TYPE BOARD_APFAUDIO_SANDFLAT
 
 // General mapping
 // TDI  SPIO RX
@@ -187,6 +189,23 @@
 #define PIN_UART1_TX    8
 #define PIN_UART1_RX    9
 
+#elif ( BOARD_TYPE == BOARD_APFAUDIO_SANDFLAT )
+
+#define PIN_TDI 16
+#define PIN_TDO 17
+#define PIN_TCK 18
+#define PIN_TMS 19
+// No RST/TRST pins on this board
+
+#define LED_INVERTED   0
+#define PIN_LED_TX     -1
+#define PIN_LED_ERROR  -1
+#define PIN_LED_RX     -1
+
+#define CDC_UART_INTF_COUNT 1
+#define PIN_UART0       uart0
+#define PIN_UART0_TX    12
+#define PIN_UART0_RX    13
 
 #endif // BOARD_TYPE
 
